@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vad gör ett svar till E, C eller A? – Historia 1b</title>
+<meta name="claude:search" content="En stegvis, animerad genomgång för elever i Historia 1b som visar vad som skiljer ett E-, C- och A-svar på samma provfråga om industrialiseringen. Delar av svaren markeras med färger (orsak, följd, begrepp, tolkning, nyans) medan en förklaring visas bredvid, och genomgången slutar med en sammanfattande infografik. Kan spelas upp som en film med uppläsning eller bläddras steg för steg.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f4f3; --sheet:#ffffff; --ink:#1b2530; --muted:#56636e; --rule:#cdd6d3;
+  --e:#3f6f9c; --c:#257352; --a:#86407f; --accent:#a8741a;
+  --e-soft:#e3ecf5; --c-soft:#e0efe7; --a-soft:#f1e4ef;
+  /* Vad-färger (vad en del av svaret gör) */
+  --orsak:#b26a00; --orsak-bg:#fdecc8;
+  --foljd:#0b6e7a; --foljd-bg:#cdeef0;
+  --nu:#b0305a; --nu-bg:#fadbe5;
+  --tolk:#4b3fb0; --tolk-bg:#e2defb;
+  --nyans:#86407f; --nyans-bg:#f1e0ef;
+  --begr:#1b2530;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#131a20; --sheet:#1b242c; --ink:#e6ecef; --muted:#9aa8b2; --rule:#33424d;
+    --e:#86b3dc; --c:#6cc79c; --a:#d69bd0; --accent:#e0ac52;
+    --e-soft:#1f3244; --c-soft:#1a3529; --a-soft:#3a2338;
+    --orsak:#f0b34a; --orsak-bg:#4a3510;
+    --foljd:#5fd0dc; --foljd-bg:#0f3a40;
+    --nu:#f08aab; --nu-bg:#4a1a2a;
+    --tolk:#a9a0f5; --tolk-bg:#2a2560;
+    --nyans:#e0a3da; --nyans-bg:#45233f;
+    --begr:#e6ecef;
+  }
+}
+:root[data-theme="dark"]{
+    --paper:#131a20; --sheet:#1b242c; --ink:#e6ecef; --muted:#9aa8b2; --rule:#33424d;
+    --e:#86b3dc; --c:#6cc79c; --a:#d69bd0; --accent:#e0ac52;
+    --e-soft:#1f3244; --c-soft:#1a3529; --a-soft:#3a2338;
+    --orsak:#f0b34a; --orsak-bg:#4a3510;
+    --foljd:#5fd0dc; --foljd-bg:#0f3a40;
+    --nu:#f08aab; --nu-bg:#4a1a2a;
+    --tolk:#a9a0f5; --tolk-bg:#2a2560;
+    --nyans:#e0a3da; --nyans-bg:#45233f;
+    --begr:#e6ecef;
+  }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.55;display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+header{background:var(--sheet);border-bottom:1px solid var(--rule)}
+.hwrap{max-width:1200px;margin:0 auto;padding:.8rem 1.25rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.htitle{font-family:var(--serif);font-weight:700;font-size:1.25rem;margin:0}
+.htitle small{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:.85rem;margin-left:.5rem}
+.back{color:var(--muted);font-size:.9rem}
+
+/* Progress */
+.prog{display:flex;gap:4px;max-width:1200px;margin:0 auto;padding:0 1.25rem .7rem}
+.prog button{flex:1;height:10px;border:none;border-radius:5px;background:var(--rule);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.prog button.E{--lv:var(--e)} .prog button.C{--lv:var(--c)} .prog button.A{--lv:var(--a)} .prog button.X{--lv:var(--ink)}
+.prog button.done{background:var(--lv)}
+.prog button .fill{position:absolute;inset:0;width:0;background:var(--lv)}
+.prog button.cur{outline:2px solid var(--lv);outline-offset:1px}
+
+main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:1.25rem 1.25rem 7rem}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.stage.wide{grid-template-columns:1fr}
+
+/* Svarskortet */
+.paper{background:var(--sheet);border:1px solid var(--rule);border-top:8px solid var(--lv,var(--rule));padding:1.2rem 1.4rem 1.4rem;border-radius:3px;transition:border-color .4s}
+.paper.E{--lv:var(--e)} .paper.C{--lv:var(--c)} .paper.A{--lv:var(--a)} .paper.Q{--lv:var(--ink)}
+.plabel{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .6rem}
+.plabel .pbadge{font-family:var(--serif);font-weight:700;font-size:2.4rem;line-height:1;color:var(--lv)}
+.plabel span{color:var(--muted);font-size:.95rem}
+.qline{font-family:var(--serif);font-size:1.05rem;color:var(--muted);margin:0 0 .9rem;padding-bottom:.7rem;border-bottom:1px dashed var(--rule)}
+.qline b{color:var(--ink)}
+.atext{font-size:1.08rem;line-height:1.85;margin:0}
+.atext.big{font-family:var(--serif);font-size:1.7rem;line-height:1.45;color:var(--ink)}
+.dimmable{transition:opacity .45s}
+.focusing .dimmable{opacity:.32}
+
+/* Markeringar i texten */
+.m{border-radius:3px;transition:background .45s,color .45s,box-shadow .45s,opacity .45s;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.focusing .m{opacity:.32}
+.focusing .m.on{opacity:1}
+.m.on[data-t]::before{content:attr(data-label);display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:0 .35em;margin-right:.3em;border-radius:3px;vertical-align:.25em;line-height:1.5;color:var(--sheet);background:var(--tc)}
+.m.on[data-t="orsak"]{--tc:var(--orsak);background:var(--orsak-bg);box-shadow:inset 0 -2px 0 var(--orsak)}
+.m.on[data-t="foljd"]{--tc:var(--foljd);background:var(--foljd-bg);box-shadow:inset 0 -2px 0 var(--foljd)}
+.m.on[data-t="nu"]{--tc:var(--nu);background:var(--nu-bg);box-shadow:inset 0 -2px 0 var(--nu)}
+.m.on[data-t="tolk"],.m.on[data-t="stall"],.m.on[data-t="belagg"]{--tc:var(--tolk);background:var(--tolk-bg);box-shadow:inset 0 -2px 0 var(--tolk)}
+.m.on[data-t="nyans"]{--tc:var(--nyans);background:var(--nyans-bg);box-shadow:inset 0 -2px 0 var(--nyans)}
+.m.on[data-t="begr"]{--tc:var(--begr);font-weight:700;box-shadow:inset 0 -3px 0 var(--begr)}
+.m.on[data-t="lank"]{--tc:var(--accent);font-weight:700;color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.m.on.pop{animation:pop .5s ease-out both}
+@keyframes pop{0%{transform:scale(1);filter:brightness(1.25)}40%{filter:brightness(1.25)}100%{filter:none}}
+
+/* Förklaringskortet */
+.note{background:var(--sheet);border:1px solid var(--rule);border-left:8px solid var(--lv,var(--accent));padding:1.2rem 1.3rem;border-radius:3px;position:sticky;top:1rem}
+.note.E{--lv:var(--e)} .note.C{--lv:var(--c)} .note.A{--lv:var(--a)} .note.X{--lv:var(--accent)}
+.kick{text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;font-weight:700;color:var(--lv);margin:0 0 .2rem}
+.note h2{font-family:var(--serif);font-size:1.75rem;line-height:1.15;margin:0 0 .6rem}
+.note p{margin:0 0 .7rem}
+.note .body{font-size:1.02rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 0;padding:0;list-style:none}
+.legend li{font-size:.8rem;font-weight:700;padding:.1rem .5rem;border-radius:3px;color:var(--sheet);background:var(--tc)}
+.legend li[data-t="orsak"]{--tc:var(--orsak)} .legend li[data-t="foljd"]{--tc:var(--foljd)} .legend li[data-t="nu"]{--tc:var(--nu)}
+.legend li[data-t="tolk"],.legend li[data-t="stall"],.legend li[data-t="belagg"]{--tc:var(--tolk)} .legend li[data-t="nyans"]{--tc:var(--nyans)}
+.legend li[data-t="begr"]{--tc:var(--begr)} .legend li[data-t="lank"]{--tc:var(--accent)}
+.vw{display:inline-block;font-weight:700;border-radius:3px;padding:0 .3em}
+.vw.E{background:var(--e-soft);color:var(--e);box-shadow:inset 0 -2px 0 var(--e)}
+.vw.C{background:var(--c-soft);color:var(--c);box-shadow:inset 0 -2px 0 var(--c)}
+.vw.A{background:var(--a-soft);color:var(--a);box-shadow:inset 0 -2px 0 var(--a)}
+
+/* Orsakskedja */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.6rem 0 .8rem}
+.chain .box{background:var(--paper);border:2px solid var(--orsak);border-radius:6px;padding:.35rem .6rem;font-size:.9rem;font-weight:700;opacity:0;transform:translateY(6px);animation:rise .5s ease-out forwards}
+.chain .box.f{border-color:var(--foljd)}
+.chain .arr{font-weight:700;color:var(--accent);opacity:0;animation:rise .4s ease-out forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Byggklossar */
+.blocks{display:grid;gap:.4rem;margin:.6rem 0 .8rem;padding:0;list-style:none}
+.blocks li{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem .6rem;border-radius:4px;background:var(--paper);opacity:0;transform:translateX(-8px);animation:rise .45s ease-out forwards}
+.blocks .ic{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--sheet)}
+.blocks .yes .ic{background:var(--lv)}
+.blocks .no .ic{background:transparent;border:2px solid var(--rule);color:var(--muted)}
+.blocks .no{color:var(--muted)}
+
+/* Slutbilden */
+.final h2{font-family:var(--serif);font-size:2rem;margin:0 0 .3rem}
+.final .lead{color:var(--muted);margin:0 0 1.2rem;max-width:65ch}
+.matrix{display:grid;grid-template-columns:minmax(120px,.7fr) repeat(3,minmax(0,1fr));background:var(--sheet);border:1px solid var(--rule)}
+.matrix > div{padding:.7rem .8rem;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);opacity:0;animation:rise .4s ease-out forwards}
+.matrix .rh{font-weight:700;background:var(--paper);border-left:none}
+.matrix .ch{font-family:var(--serif);font-weight:700;font-size:2rem;line-height:1;border-bottom:4px solid currentColor}
+.matrix .ch small{display:block;font-family:var(--sans);font-size:.8rem;font-weight:400;color:var(--muted);margin-top:.2rem}
+.matrix .ch.E{color:var(--e)} .matrix .ch.C{color:var(--c)} .matrix .ch.A{color:var(--a)}
+.matrix .E{--lv:var(--e)} .matrix .C{--lv:var(--c)} .matrix .A{--lv:var(--a)}
+.matrix .cell.none{color:var(--muted)}
+.matrix .cell b{color:var(--lv)}
+.matrix .rule-row{font-family:var(--serif);font-size:1.25rem;font-weight:700}
+.matrix .rule-row.E{color:var(--e)} .matrix .rule-row.C{color:var(--c)} .matrix .rule-row.A{color:var(--a)}
+.takeaway{margin-top:1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.takeaway div{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--accent);padding:.9rem 1rem}
+.takeaway b{display:block;font-family:var(--serif);font-size:1.15rem;margin-bottom:.2rem}
+.cta{display:inline-block;margin-top:1.2rem;font-weight:700;color:var(--ink);border:2px solid var(--ink);padding:.5rem 1rem;border-radius:4px;text-decoration:none}
+
+/* Startbild */
+.intro{max-width:780px;margin:1rem auto 0;text-align:center}
+.intro h2{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 .6rem}
+.intro h2 .g{display:inline-block;padding:0 .25em;border-radius:.15em;color:#fff}
+.g.E{background:var(--e)} .g.C{background:var(--c)} .g.A{background:var(--a)}
+.intro p{color:var(--muted);font-size:1.1rem;margin:0 auto 1.4rem;max-width:52ch}
+.bigplay{font-size:1.2rem;font-weight:700;background:var(--ink);color:var(--sheet);border:none;border-radius:999px;padding:.9rem 1.8rem;cursor:pointer}
+.intro .alt{display:block;margin:1rem auto 0;background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+/* Kontroller */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--rule);box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+.bwrap{max-width:1200px;margin:0 auto;padding:.6rem 1.25rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.cb{border:2px solid var(--ink);background:transparent;border-radius:6px;padding:.4rem .8rem;cursor:pointer;font-weight:700;min-width:2.8rem}
+.cb.primary{background:var(--ink);color:var(--sheet);min-width:7.5rem}
+.cb[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cb:disabled{opacity:.35;cursor:default}
+.count{margin-left:auto;color:var(--muted);font-size:.9rem}
+.speed{color:var(--muted);font-size:.85rem;display:flex;align-items:center;gap:.3rem}
+.speed select{font:inherit;font-size:.85rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:.15rem .3rem}
+.voicemsg{width:100%;font-size:.8rem;color:var(--muted);margin:0}
+.voicemsg:empty{display:none}
+
+.fade{animation:fadein .4s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:820px){
+  body{font-size:17px}
+  .stage{grid-template-columns:1fr}
+  .note{position:static;order:-1}
+  .atext{font-size:1rem;line-height:1.75}
+  .matrix{grid-template-columns:1fr}
+  .matrix .rh{border-top:3px solid var(--ink)}
+  .matrix .ch{display:none}
+  .matrix .cell::before{content:attr(data-lvl) " ";font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--lv)}
+  .matrix .corner{display:none}
+  .count{margin-left:auto;font-size:.8rem}
+  .speed{display:none}
+  .bwrap{gap:.35rem;padding:.5rem .75rem}
+  .cb{padding:.35rem .55rem;min-width:2.4rem}
+  .cb.primary{min-width:5.8rem}
+  .cb .vl{display:none}
+  .hwrap{padding:.6rem .9rem}
+  .htitle small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+}
+@media print{
+  header,.bar,.prog,.intro .bigplay{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  .matrix > div,.takeaway div{opacity:1!important;animation:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <p class="htitle">Vad gör ett svar till E, C eller A?<small>Historia 1b · genomgång</small></p>
+    <a class="back" id="backLink" href="../gy11/#sv">Till sidan Tre svar</a>
+  </div>
+  <nav class="prog" id="prog" aria-label="Steg i genomgången"></nav>
+</header>
+
+<main>
+  <div id="view" aria-live="polite"></div>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bwrap">
+    <button class="cb" id="prev" aria-label="Föregående steg">◀</button>
+    <button class="cb primary" id="play">▶ Spela</button>
+    <button class="cb" id="next" aria-label="Nästa steg">▶</button>
+    <button class="cb" id="voice" aria-pressed="false" title="Läser upp förklaringarna med datorns röst" aria-label="Läs upp">🔊<span class="vl"> Läs upp</span></button>
+    <label class="speed">Tempo
+      <select id="tempo"><option value="1.35">Lugnt</option><option value="1" selected>Normalt</option><option value="0.75">Snabbt</option></select>
+    </label>
+    <span class="count" id="count"></span>
+    <p class="voicemsg" id="voicemsg"></p>
+  </div>
+</div>
+
+<script>
+/* ============ Innehåll ============
+   Svaren är desamma som på fliken Tre svar (Gy11 och Gy25).
+   marks: delar av texten som kan markeras. Scenerna säger vilka som tänds och vad de är. */
+const LP = new URLSearchParams(location.search).get("lp") === "gy25" ? "gy25" : "gy11";
+document.getElementById("backLink").href = `../${LP}/#sv`;
+
+const Q = "Varför industrialiserades Sverige under 1800-talet, och vilka blev konsekvenserna? Använd historiska begrepp i ditt svar.";
+const TEXT = {
+  E: "Sverige blev ett industriland på 1800-talet. En orsak var att man byggde järnvägar, så att det blev lättare att frakta saker. Sverige hade också mycket skog och järnmalm som andra länder ville köpa. Många människor flyttade från landsbygden till städerna för att jobba på fabrikerna. En konsekvens var att det växte fram fackföreningar. Idag är Sverige ett rikt land, och det beror delvis på industrin.",
+  C: "Sverige industrialiserades sent jämfört med Storbritannien, framför allt från 1870-talet. En viktig orsak var att befolkningen ökade kraftigt samtidigt som skiftena gjorde jordbruket effektivare. Det betydde att många på landsbygden inte behövdes i jordbruket och kunde bli arbetare. En annan orsak var att Storbritannien och andra länder ville köpa svenskt trä och järn, och när stambanorna byggdes från 1850-talet blev det billigare att frakta varorna. Staten bidrog också, till exempel med näringsfriheten 1864 som gjorde det lättare att starta företag. På kort sikt flyttade många till städer och sågverksorter där villkoren ofta var hårda. På lång sikt växte arbetarrörelsen och krävde rösträtt, vilket är en del av förklaringen till att Sverige blev en demokrati. Industrin lade också grunden till den välfärd vi har idag.",
+  A: "Industrialiseringen kan förklaras på olika sätt. Utgår man från strukturer var det den internationella efterfrågan på trä och järn och den snabba befolkningsökningen som gjorde den möjlig. Utgår man från aktörer kan man lyfta fram företagare och uppfinnare som Lars Magnus Ericsson, eller staten som byggde stambanorna. Jag tycker att strukturerna väger tyngst, eftersom sågverk växte fram längs hela Norrlandskusten oavsett vem som ägde dem. Men utan statens järnvägar hade det troligen gått långsammare, så förklaringarna behöver kombineras. Industrialiseringen var inte heller ett framsteg för alla. Över en miljon svenskar emigrerade till Amerika, vilket både var en följd av fattigdom och något som minskade trycket på arbetsmarknaden hemma. Sundsvallsstrejken 1879 visar att arbetare tidigt protesterade mot sänkta löner. Idag beskrivs de stora satsningarna på grön industri i Norrbotten ibland som en ny industrialisering. Likheten är att naturresurser och statliga beslut återigen styr var industrin hamnar. Skillnaden är att miljön nu är en orsak till förändringen och inte bara en konsekvens. Det talar för att framtidens industri kommer att bedömas efter fler mått än tillväxt – men det är ännu för tidigt att veta om satsningarna håller."
+};
+const MARKS = {
+  Q: {q1:"Varför industrialiserades Sverige", q2:"vilka blev konsekvenserna", q3:"Använd historiska begrepp"},
+  E: {e1:"man byggde järnvägar", e2:"Sverige hade också mycket skog och järnmalm som andra länder ville köpa", e3:"Många människor flyttade från landsbygden till städerna", e4:"det växte fram fackföreningar", e5:"Idag är Sverige ett rikt land, och det beror delvis på industrin"},
+  C: {c1:"befolkningen ökade kraftigt", c2:"skiftena", c2b:"gjorde jordbruket effektivare", c13:"Det betydde att", c3:"många på landsbygden inte behövdes i jordbruket och kunde bli arbetare",
+      c4:"Storbritannien och andra länder ville köpa svenskt trä och järn", c14:"och när", c5:"stambanorna", c6:"byggdes från 1850-talet blev det billigare att frakta varorna", c7:"näringsfriheten 1864",
+      c8:"På kort sikt", c9:"flyttade många till städer och sågverksorter där villkoren ofta var hårda", c10:"På lång sikt", c11:"växte arbetarrörelsen och krävde rösträtt, vilket är en del av förklaringen till att Sverige blev en demokrati", c12:"Industrin lade också grunden till den välfärd vi har idag"},
+  A: {a1:"Industrialiseringen kan förklaras på olika sätt.", a2:"Utgår man från strukturer", a3:"var det den internationella efterfrågan på trä och järn och den snabba befolkningsökningen som gjorde den möjlig", a4:"Utgår man från aktörer", a5:"kan man lyfta fram företagare och uppfinnare som Lars Magnus Ericsson, eller staten som byggde stambanorna",
+      a6:"Jag tycker att strukturerna väger tyngst", a7:"eftersom sågverk växte fram längs hela Norrlandskusten oavsett vem som ägde dem", a8:"Men utan statens järnvägar hade det troligen gått långsammare, så förklaringarna behöver kombineras.",
+      a9:"Industrialiseringen var inte heller ett framsteg för alla.", a10:"Över en miljon svenskar emigrerade till Amerika", a11:"både var en följd av fattigdom och något som minskade trycket på arbetsmarknaden hemma", a12:"Sundsvallsstrejken 1879 visar att arbetare tidigt protesterade mot sänkta löner",
+      a13:"Idag beskrivs de stora satsningarna på grön industri i Norrbotten ibland som en ny industrialisering.", a14:"Likheten är", a15:"Skillnaden är", a16:"Det talar för att framtidens industri kommer att bedömas efter fler mått än tillväxt", a17:"men det är ännu för tidigt att veta om satsningarna håller"}
+};
+const LABEL = {orsak:"Orsak", foljd:"Följd", nu:"Då–nu", begr:"Begrepp", lank:"Sambandsord", tolk:"Tolkning", stall:"Ställningstagande", belagg:"Belägg", nyans:"Nyans"};
+
+/* Värdeord per läroplan */
+const VW = {
+  gy11: {E:["översiktligt","enkla slutsatser"], C:["utförligt","välgrundade slutsatser"], A:["utförligt och nyanserat","jämför tolkningar, förordar en","nyanserade omdömen"]},
+  gy25: {E:["översiktligt","enkla resonemang"], C:["utförligt","utvecklade resonemang"], A:["utförligt och nyanserat","utvecklade och nyanserade resonemang"]}
+}[LP];
+const vw = l => VW[l].map(w => `<span class="vw ${l}">${w}</span>`).join(" ");
+
+/* Scener. on: {markId: typ}. say: det som läses upp (annars rubrik + text). */
+const SCENES = [
+  {lvl:"X", paper:"Q", on:{q1:"orsak", q2:"foljd", q3:"begr"}, kick:"Frågan",
+   h:"Frågan har tre delar",
+   b:"Den vill veta <b>varför</b> det hände (orsaker), <b>vad det ledde till</b> (följder) och att du använder <b>historiska begrepp</b>. Alla tre svaren du ska få se svarar på samma fråga. Titta på hur de gör det."},
+
+  {lvl:"E", paper:"E", on:{}, kick:"Svar 1 av 3", h:"Ett svar på E-nivå",
+   b:"Läs svaret först. Det är kort, och allt som står är rätt. Sedan tittar vi på vad det innehåller."},
+  {lvl:"E", paper:"E", on:{e1:"orsak", e2:"orsak"}, kick:"E · orsaker", h:"Två orsaker nämns",
+   b:"Järnvägarna och naturresurserna. Men svaret förklarar inte <b>hur</b> de ledde till att industrin växte. Det blir en lista, inte en förklaring."},
+  {lvl:"E", paper:"E", on:{e3:"foljd", e4:"foljd", e5:"nu"}, kick:"E · följder och i dag", h:"Följder och en koppling till i dag",
+   b:"Flytten till städerna, fackföreningarna och att Sverige är rikt i dag. Varje sak får en mening. Det stämmer, men det står inte varför det hänger ihop."},
+  {lvl:"E", paper:"E", on:{e1:"orsak", e2:"orsak", e3:"foljd", e4:"foljd", e5:"nu"}, kick:"Därför blir det E", h:"Rätt, men kort",
+   blocks:[[1,"Orsaker nämns"],[1,"Följder nämns"],[1,"En koppling till i dag"],[0,"Förklarar hur sakerna hänger ihop"],[0,"Använder historiska begrepp"],[0,"Olika sätt att se på saken"]],
+   b:() => `I kriterierna heter det ${vw("E")}.`,
+   say:"Därför blir det E. Rätt, men kort. Orsaker, följder och en koppling till i dag finns med. Men svaret förklarar inte hur sakerna hänger ihop, använder nästan inga begrepp och visar inte olika sätt att se på saken. I kriterierna heter det översiktligt."},
+
+  {lvl:"C", paper:"C", on:{}, kick:"Svar 2 av 3", h:"Ett svar på C-nivå",
+   b:"Svaret är längre, men det är inte längden som gör det till ett C. Titta på vad som händer mellan meningarna."},
+  {lvl:"C", paper:"C", on:{c1:"orsak", c2:"orsak", c2b:"orsak", c13:"lank", c3:"foljd"}, kick:"C · orsakskedja", h:"Orsakerna bildar en kedja",
+   chain:[["Befolkningen ökar"],"+",["Skiftena gör jordbruket effektivare"],"→",["Färre behövs på landet",1],"→",["De blir industriarbetare",1]],
+   b:"Orden <b>”Det betydde att”</b> knyter ihop orsak och följd. Nu förstår läsaren <b>hur</b> det gick till, inte bara <b>att</b> det hände.",
+   say:"Orsakerna bildar en kedja. Befolkningen ökar, och skiftena gör jordbruket effektivare. Då behövs färre på landet, och de blir industriarbetare. Orden ”det betydde att” knyter ihop orsak och följd. Nu förstår läsaren hur det gick till, inte bara att det hände."},
+  {lvl:"C", paper:"C", on:{c2:"begr", c4:"orsak", c14:"lank", c5:"begr", c6:"orsak", c7:"begr"}, kick:"C · fler orsaker och begrepp", h:"Begreppen gör jobbet",
+   b:"Fler orsaker: andra länders efterfrågan, järnvägarna och staten. Begrepp som <b>skifte</b>, <b>stambana</b> och <b>näringsfrihet</b> används för att förklara, inte bara för att nämnas."},
+  {lvl:"C", paper:"C", on:{c8:"begr", c9:"foljd", c10:"begr", c11:"foljd", c12:"nu"}, kick:"C · följder", h:"Kort sikt och lång sikt",
+   b:"Svaret delar upp följderna i tid. Slutsatsen om demokratin bygger på det som står före, och svaret säger försiktigt <b>”en del av förklaringen”</b>. En slutsats med stöd kallas välgrundad."},
+  {lvl:"C", paper:"C", on:{c1:"orsak", c2:"orsak", c2b:"orsak", c3:"foljd", c4:"orsak", c6:"orsak", c9:"foljd", c11:"foljd", c12:"nu", c13:"lank", c14:"lank", c5:"begr", c7:"begr", c8:"begr", c10:"begr"}, kick:"Därför blir det C", h:"Förklarar hur och varför",
+   blocks:[[1,"Flera orsaker som kopplas ihop"],[1,"Följder på kort och lång sikt"],[1,"Historiska begrepp som används på riktigt"],[1,"En slutsats med stöd"],[0,"Olika sätt att förklara som vägs mot varandra"]],
+   b:() => `I kriterierna heter det ${vw("C")}.`,
+   say:"Därför blir det C. Svaret förklarar hur och varför. Flera orsaker kopplas ihop, följderna delas upp i kort och lång sikt, begreppen används på riktigt och slutsatsen har stöd. Det som saknas är olika sätt att förklara som vägs mot varandra. I kriterierna heter det utförligt."},
+
+  {lvl:"A", paper:"A", on:{a1:"tolk"}, kick:"Svar 3 av 3", h:"Ett svar på A-nivå",
+   b:"Redan första meningen visar något nytt: det finns <b>olika sätt</b> att förklara industrialiseringen."},
+  {lvl:"A", paper:"A", on:{a2:"tolk", a3:"orsak", a4:"tolk", a5:"orsak"}, kick:"A · två tolkningar", h:"Struktur eller aktör?",
+   chain:[["Strukturer: stora krafter som efterfrågan och befolkning"],"eller",["Aktörer: människor och staten som gör val"]],
+   b:"Samma orsaker som i C-svaret finns med, men nu sorterade i två <b>tolkningar</b>.",
+   say:"Struktur eller aktör? Strukturer är stora krafter, som efterfrågan och befolkning. Aktörer är människor och staten som gör val. Samma orsaker som i C-svaret finns med, men nu sorterade i två tolkningar."},
+  {lvl:"A", paper:"A", on:{a6:"stall", a7:"belagg", a8:"nyans"}, kick:"A · ta ställning", h:"Väljer, motiverar – och ser svagheten",
+   b:"Svaret väljer en tolkning, ger ett <b>belägg</b> (sågverken växte fram oavsett ägare) och visar sedan med <b>”Men …”</b> att valet inte är hela sanningen."},
+  {lvl:"A", paper:"A", on:{a9:"nyans", a10:"foljd", a11:"nyans", a12:"foljd"}, kick:"A · olika för olika", h:"Inte ett framsteg för alla",
+   b:"Följderna blev olika för olika grupper. Emigrationen är både en <b>följd</b> av fattigdomen och något som <b>påverkade</b> arbetsmarknaden. Ett samband med flera led kallas komplext."},
+  {lvl:"A", paper:"A", on:{a13:"nu", a14:"nyans", a15:"nyans", a16:"nu", a17:"nyans"}, kick:"A · då, nu och framåt", h:"Likhet, skillnad och en försiktig slutsats",
+   b:"Svaret jämför då och nu åt båda hållen och drar en slutsats om framtiden. Men det säger också vad vi <b>inte</b> vet än. Att väga för och emot är det som gör svaret nyanserat."},
+  {lvl:"A", paper:"A", on:{a1:"tolk", a2:"tolk", a4:"tolk", a6:"stall", a7:"belagg", a8:"nyans", a9:"nyans", a11:"nyans", a14:"nyans", a15:"nyans", a17:"nyans", a13:"nu", a16:"nu"}, kick:"Därför blir det A", h:"Det beror på …",
+   blocks:[[1,"Olika tolkningar som jämförs"],[1,"Tar ställning och motiverar med belägg"],[1,"Ser svagheter i sitt eget val"],[1,"Visar att följderna blev olika för olika grupper"],[1,"Jämför då och nu åt båda hållen"]],
+   b:() => `I kriterierna heter det ${vw("A")}.`,
+   say:"Därför blir det A. Det beror på. Svaret jämför olika tolkningar, tar ställning och motiverar, ser svagheter i sitt eget val, visar att följderna blev olika för olika grupper och jämför då och nu åt båda hållen. I kriterierna heter det utförligt och nyanserat."},
+
+  {lvl:"X", final:true, kick:"Sammanfattning", h:"Så växer ett svar från E till A",
+   say:"Sammanfattning. Så växer ett svar från E till A. E svarar på vad: orsaker och följder nämns. C svarar på hur och varför: orsakerna kopplas ihop i en kedja och begreppen används. A säger: det beror på. Olika tolkningar vägs mot varandra och svaret ser flera sidor. Tänk på att ett längre svar inte automatiskt är bättre. Det som räknas är vad meningarna gör."}
+];
+
+/* ============ Motor ============ */
+const $ = s => document.querySelector(s);
+const view = $("#view");
+let cur = -1, playing = false, timer = null, t0 = 0, dur = 0, raf = null;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function markup(level){
+  let html = TEXT[level] || Q, list = Object.entries(MARKS[level]);
+  const hits = list.map(([id, s]) => ({id, s, i: html.indexOf(s)})).filter(h => h.i >= 0).sort((a, b) => a.i - b.i);
+  let out = "", p = 0;
+  hits.forEach(h => {
+    if (h.i < p) return; // överlapp: hoppa över
+    out += `<span class="dimmable">${html.slice(p, h.i)}</span><span class="m" data-id="${h.id}">${h.s}</span>`;
+    p = h.i + h.s.length;
+  });
+  return out + `<span class="dimmable">${html.slice(p)}</span>`;
+}
+const plain = h => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const bodyOf = s => typeof s.b === "function" ? s.b() : (s.b || "");
+
+/* Progress */
+$("#prog").innerHTML = SCENES.map((s, i) => `<button class="${s.lvl}" data-i="${i}" aria-label="Steg ${i + 1}: ${plain(s.h)}"><span class="fill"></span></button>`).join("");
+$("#prog").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i, true); };
+
+function renderIntro(){
+  cur = -1;
+  $("#bar").hidden = true;
+  view.innerHTML = `<div class="intro fade">
+    <h2>Vad gör ett svar till <span class="g E">E</span>, <span class="g C">C</span> eller <span class="g A">A</span>?</h2>
+    <p>Samma fråga, tre svar. Genomgången visar steg för steg vad i svaren som gör skillnaden. Den tar ungefär fyra minuter, och du kan pausa och bläddra när du vill.</p>
+    <button class="bigplay" id="startPlay">▶ Starta genomgången</button>
+    <button class="alt" id="startSteps">Bläddra själv i stället</button>
+    <button class="alt" id="startFinal">Hoppa till sammanfattningen</button>
+  </div>`;
+  $("#startPlay").onclick = () => { go(0); setPlaying(true); };
+  $("#startSteps").onclick = () => go(0);
+  $("#startFinal").onclick = () => go(SCENES.length - 1);
+  updateProg();
+}
+
+function go(i, user){
+  if (i < 0 || i >= SCENES.length) return;
+  const prev = SCENES[cur], s = SCENES[i];
+  const samePaper = prev && !prev.final && !s.final && prev.paper === s.paper;
+  cur = i;
+  $("#bar").hidden = false;
+  stopSpeech(); clearTimeout(timer); cancelAnimationFrame(raf);
+  try { history.replaceState(null, "", location.search + "#" + (i + 1)); } catch (e) {}
+
+  if (s.final) renderFinal(s);
+  else {
+    if (!samePaper) {
+      view.innerHTML = `<div class="stage fade">
+        <article class="paper ${s.paper}" id="paper">
+          <div class="plabel">${s.paper === "Q" ? `<span class="pbadge">?</span><span>Provfrågan</span>` : `<span class="pbadge">${s.paper}</span><span>Ett svar på ${s.paper}-nivå</span>`}</div>
+          ${s.paper === "Q" ? "" : `<p class="qline"><b>Fråga:</b> ${Q}</p>`}
+          <p class="atext ${s.paper === "Q" ? "big" : ""}" id="atext">${markup(s.paper)}</p>
+        </article>
+        <aside class="note" id="note"></aside>
+      </div>`;
+    }
+    renderNote(s);
+    applyMarks(s);
+  }
+  updateProg();
+  $("#count").textContent = `Steg ${i + 1} av ${SCENES.length}`;
+  $("#prev").disabled = i === 0;
+  $("#next").disabled = i === SCENES.length - 1;
+  if (user && playing) setPlaying(false);
+  if (playing) schedule(s);
+  if (user && !playing && voiceOn) speak(s);
+}
+
+function applyMarks(s){
+  const at = $("#atext");
+  const ids = Object.keys(s.on);
+  at.classList.toggle("focusing", ids.length > 0);
+  at.querySelectorAll(".m").forEach(m => {
+    const t = s.on[m.dataset.id];
+    const was = m.classList.contains("on") && m.dataset.t === t;
+    m.classList.remove("pop");
+    if (t) {
+      m.dataset.t = t; m.dataset.label = LABEL[t]; m.classList.add("on");
+      if (!was) { const k = ids.indexOf(m.dataset.id); m.style.transitionDelay = reduce ? "0s" : (k * .35) + "s"; void m.offsetWidth; m.classList.add("pop"); m.style.animationDelay = reduce ? "0s" : (k * .35) + "s"; }
+    } else { m.classList.remove("on"); delete m.dataset.t; m.style.transitionDelay = "0s"; }
+  });
+  /* På stor skärm: se till att den första markeringen syns */
+  const first = at.querySelector(".m.on");
+  if (first && innerWidth > 820) {
+    const r = first.getBoundingClientRect(), barH = $("#bar").offsetHeight;
+    if (r.top < 0 || r.bottom > innerHeight - barH - 20) first.scrollIntoView({block: "center", behavior: reduce ? "auto" : "smooth"});
+  } else if (!first) scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
+}
+
+function renderNote(s){
+  const types = [...new Set(Object.values(s.on))];
+  let extra = "";
+  if (s.chain) extra = `<div class="chain">${s.chain.map((c, k) => typeof c === "string"
+      ? `<span class="arr" style="animation-delay:${.2 + k * .35}s">${c}</span>`
+      : `<span class="box ${c[1] ? "f" : ""}" style="animation-delay:${.2 + k * .35}s">${c[0]}</span>`).join("")}</div>`;
+  if (s.blocks) extra = `<ul class="blocks">${s.blocks.map((b, k) => `<li class="${b[0] ? "yes" : "no"}" style="animation-delay:${.2 + k * .45}s"><span class="ic">${b[0] ? "✓" : "–"}</span>${b[1]}</li>`).join("")}</ul>`;
+  const note = $("#note");
+  note.className = `note ${s.lvl} fade`;
+  note.innerHTML = `<p class="kick">${s.kick}</p><h2>${s.h}</h2>${extra}<div class="body"><p>${bodyOf(s)}</p></div>
+    ${types.length ? `<ul class="legend">${types.map(t => `<li data-t="${t}">${LABEL[t]}</li>`).join("")}</ul>` : ""}`;
+  void note.offsetWidth;
+}
+
+function renderFinal(s){
+  const rows = [
+    ["Orsaker", "nämns, två stycken", "förklaras och kopplas ihop i en kedja", "vägs mot varandra: struktur eller aktör?"],
+    ["Följder", "nämns kort", "delas upp i kort och lång sikt", "blev olika för olika grupper"],
+    ["Begrepp", "nästan inga", "används för att förklara", "används säkert, också för att jämföra förklaringar"],
+    ["Olika tolkningar", null, null, "jämförs, en väljs och motiveras, svagheten syns"],
+    ["Då och nu", "en mening", "en slutsats med stöd", "likhet och skillnad, försiktig slutsats om framtiden"]
+  ];
+  let k = 0; const d = () => `style="animation-delay:${(k++) * .08}s"`;
+  let m = `<div class="corner" ${d()}></div>` + ["E", "C", "A"].map(l => `<div class="ch ${l}" ${d()}>${l}<small>${l === "E" ? "Rätt, men kort" : l === "C" ? "Förklarar hur och varför" : "Det beror på …"}</small></div>`).join("");
+  rows.forEach(r => {
+    m += `<div class="rh" ${d()}>${r[0]}</div>`;
+    ["E", "C", "A"].forEach((l, j) => { const v = r[j + 1]; m += `<div class="cell ${l} ${v ? "" : "none"}" data-lvl="${l}" ${d()}>${v || "saknas"}</div>`; });
+  });
+  m += `<div class="rh" ${d()}>Värdeord</div>` + ["E", "C", "A"].map(l => `<div class="cell ${l}" data-lvl="${l}" ${d()}>${vw(l)}</div>`).join("");
+  m += `<div class="rh" ${d()}>Svaret frågar</div>` + [["E", "Vad?"], ["C", "Hur och varför?"], ["A", "Det beror på …"]].map(([l, t]) => `<div class="cell rule-row ${l}" data-lvl="${l}" ${d()}>${t}</div>`).join("");
+  view.innerHTML = `<section class="final fade">
+    <p class="kick" style="color:var(--accent)">${s.kick}</p>
+    <h2>${s.h}</h2>
+    <p class="lead">Varje nivå bygger på den förra. Du kan skriva ut den här sidan som en affisch eller spara den som PDF.</p>
+    <div class="matrix">${m}</div>
+    <div class="takeaway">
+      <div><b>Längd är inte allt</b>Ett långt svar som bara räknar upp fakta stannar på E. Det som räknas är vad meningarna gör.</div>
+      <div><b>Leta efter sambandsorden</b>”Det betydde att”, ”därför”, ”på lång sikt”: de visar att du förklarar och inte bara räknar upp.</div>
+      <div><b>A börjar med ”det finns olika sätt”</b>Visa två förklaringar, välj en, motivera och säg vad som talar emot.</div>
+    </div>
+    <a class="cta" href="../${LP}/#sv">Testa själv: gissa nivån på svaren →</a>
+  </section>`;
+}
+
+function updateProg(){
+  document.querySelectorAll("#prog button").forEach((b, i) => {
+    b.classList.toggle("done", i < cur);
+    b.classList.toggle("cur", i === cur);
+    b.querySelector(".fill").style.width = i < cur ? "100%" : "0";
+  });
+}
+
+/* Uppspelning */
+function sceneDuration(s){
+  const words = plain(s.say || (s.h + " " + bodyOf(s))).split(" ").length;
+  const marks = Object.keys(s.on || {}).length;
+  const base = s.final ? 14000 : 3500 + words * 330 + marks * 450 + (s.chain ? 2000 : 0) + (s.blocks ? s.blocks.length * 500 : 0);
+  return base * +$("#tempo").value;
+}
+function schedule(s){
+  if (voiceOn && synth) {
+    speak(s, () => { timer = setTimeout(advance, 1200 * +$("#tempo").value); });
+    animateFill(null);
+    return;
+  }
+  dur = sceneDuration(s); t0 = performance.now();
+  animateFill(dur);
+  timer = setTimeout(advance, dur);
+}
+function animateFill(total){
+  const b = document.querySelector(`#prog button[data-i="${cur}"] .fill`);
+  if (!b) return;
+  if (!total) { b.style.width = "100%"; b.style.opacity = ".45"; return; }
+  b.style.opacity = "1";
+  const step = () => { const p = Math.min(1, (performance.now() - t0) / total); b.style.width = (p * 100) + "%"; if (p < 1 && playing) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+function advance(){
+  if (!playing) return;
+  if (cur >= SCENES.length - 1) { setPlaying(false); return; }
+  go(cur + 1);
+}
+function setPlaying(on){
+  playing = on;
+  $("#play").textContent = on ? "❚❚ Paus" : (cur >= SCENES.length - 1 ? "↺ Igen" : "▶ Spela");
+  clearTimeout(timer); cancelAnimationFrame(raf);
+  if (on) { if (cur >= SCENES.length - 1) { go(0); } else schedule(SCENES[cur]); }
+  else { stopSpeech(); updateProg(); }
+}
+$("#play").onclick = () => setPlaying(!playing);
+$("#prev").onclick = () => go(cur - 1, true);
+$("#next").onclick = () => go(cur + 1, true);
+$("#tempo").onchange = () => { if (playing) { clearTimeout(timer); schedule(SCENES[cur]); } };
+document.addEventListener("keydown", e => {
+  if (e.target.matches("select,input")) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); cur < 0 ? go(0, true) : go(cur + 1, true); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1, true); }
+  else if (e.key === " " && cur >= 0) { e.preventDefault(); setPlaying(!playing); }
+});
+
+/* Uppläsning (webbläsarens egen röst, om en svensk röst finns) */
+const synth = window.speechSynthesis;
+let voiceOn = false, svVoice = null;
+function pickVoice(){
+  if (!synth) return;
+  const v = synth.getVoices();
+  svVoice = v.find(x => /^sv(-|_|$)/i.test(x.lang) && /natural|online|neural/i.test(x.name)) || v.find(x => /^sv(-|_|$)/i.test(x.lang)) || null;
+}
+if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; } else $("#voice").hidden = true;
+function speak(s, done){
+  if (!synth || !voiceOn) { done && done(); return; }
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(plain(s.say || (s.h + ". " + bodyOf(s))).replace(/[”“]/g, ""));
+  u.lang = "sv-SE"; if (svVoice) u.voice = svVoice;
+  u.rate = Math.min(1.1, Math.max(.75, 1 / +$("#tempo").value * .95));
+  let fired = false; const fin = () => { if (!fired) { fired = true; done && done(); } };
+  u.onend = fin; u.onerror = fin;
+  synth.speak(u);
+}
+function stopSpeech(){ if (synth) synth.cancel(); }
+$("#voice").onclick = () => {
+  voiceOn = !voiceOn;
+  $("#voice").setAttribute("aria-pressed", voiceOn);
+  pickVoice();
+  $("#voicemsg").textContent = voiceOn && !svVoice ? "Den här enheten verkar sakna en svensk röst. Uppläsningen kan låta konstig – stäng av den eller installera svenska som talspråk." : "";
+  if (voiceOn && cur >= 0) { if (playing) { clearTimeout(timer); schedule(SCENES[cur]); } else speak(SCENES[cur]); }
+  else stopSpeech();
+};
+
+/* Start: #5 hoppar direkt till steg 5 */
+const startAt = parseInt(location.hash.slice(1), 10);
+if (startAt >= 1 && startAt <= SCENES.length) go(startAt - 1); else renderIntro();
+</script>
+</body>
+</html>
