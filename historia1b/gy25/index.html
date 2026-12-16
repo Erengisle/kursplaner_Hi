@@ -142,6 +142,11 @@ details blockquote{margin:.5rem 0 0;padding:.6rem .8rem;background:var(--paper);
 .why{margin:.8rem 0 0;padding:0;list-style:none}
 .why li{padding:.45rem 0;border-top:1px solid var(--rule);font-size:.93rem}
 .ans-def{margin:.6rem 0 0;padding:.6rem .8rem;background:var(--paper);border-left:4px solid var(--accent);font-size:.9rem}
+.film{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--ink);color:var(--sheet);padding:.9rem 1.1rem;border-radius:4px;margin:0 0 1.5rem;text-decoration:none;max-width:52rem}
+.film:hover{filter:brightness(1.15)}
+.film .pl{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--sheet);color:var(--ink);display:grid;place-items:center;font-size:1.1rem}
+.film b{display:block;font-family:var(--serif);font-size:1.25rem}
+.film small{opacity:.8}
 .ans-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.25rem}
 .btn{border:2px solid var(--ink);background:var(--ink);color:var(--sheet);padding:.45rem .9rem;border-radius:4px;cursor:pointer;font-weight:700}
 .btn.ghost{background:transparent;color:var(--ink)}
@@ -238,6 +243,7 @@ footer a{color:var(--muted)}
   <section role="tabpanel" id="p-sv" aria-labelledby="t-sv" hidden>
     <h2>Samma fråga – tre svar</h2>
     <p class="lead">Läs svaren. Vilket motsvarar E, C och A? Gissa, och se sedan vad som gör skillnaden.</p>
+    <a class="film" href="../genomgang/?lp=gy25"><span class="pl" aria-hidden="true">▶</span><span><b>Se genomgången: Vad gör ett svar till E, C eller A?</b><small>Steg för steg visar den vad som gör skillnaden mellan svaren. Ca 4 minuter, går att pausa och få uppläst.</small></span></a>
     <div class="qpick" id="qpick"></div>
     <p class="question" id="question"></p>
     <div class="ans-controls">
