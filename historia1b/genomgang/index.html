@@ -20,7 +20,7 @@
   --nu:#b0305a; --nu-bg:#fadbe5;
   --tolk:#4b3fb0; --tolk-bg:#e2defb;
   --nyans:#86407f; --nyans-bg:#f1e0ef;
-  --begr:#1b2530;
+  --begr:#1b2530; --bad:#b3261e;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -34,7 +34,7 @@
     --nu:#f08aab; --nu-bg:#4a1a2a;
     --tolk:#a9a0f5; --tolk-bg:#2a2560;
     --nyans:#e0a3da; --nyans-bg:#45233f;
-    --begr:#e6ecef;
+    --begr:#e6ecef; --bad:#ff8a80;
   }
 }
 :root[data-theme="dark"]{
@@ -46,7 +46,7 @@
     --nu:#f08aab; --nu-bg:#4a1a2a;
     --tolk:#a9a0f5; --tolk-bg:#2a2560;
     --nyans:#e0a3da; --nyans-bg:#45233f;
-    --begr:#e6ecef;
+    --begr:#e6ecef; --bad:#ff8a80;
   }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -96,6 +96,7 @@ main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:1.25rem 1.25rem 7r
 .m.on[data-t="tolk"],.m.on[data-t="stall"],.m.on[data-t="belagg"]{--tc:var(--tolk);background:var(--tolk-bg);box-shadow:inset 0 -2px 0 var(--tolk)}
 .m.on[data-t="nyans"]{--tc:var(--nyans);background:var(--nyans-bg);box-shadow:inset 0 -2px 0 var(--nyans)}
 .m.on[data-t="begr"]{--tc:var(--begr);font-weight:700;box-shadow:inset 0 -3px 0 var(--begr)}
+.m.on[data-t="fel"]{--tc:var(--bad);color:var(--bad);font-weight:700;text-decoration:underline wavy var(--bad);text-underline-offset:4px}
 .m.on[data-t="lank"]{--tc:var(--accent);font-weight:700;color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
 .m.on.pop{animation:pop .5s ease-out both}
 @keyframes pop{0%{transform:scale(1);filter:brightness(1.25)}40%{filter:brightness(1.25)}100%{filter:none}}
@@ -111,7 +112,7 @@ main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:1.25rem 1.25rem 7r
 .legend li{font-size:.8rem;font-weight:700;padding:.1rem .5rem;border-radius:3px;color:var(--sheet);background:var(--tc)}
 .legend li[data-t="orsak"]{--tc:var(--orsak)} .legend li[data-t="foljd"]{--tc:var(--foljd)} .legend li[data-t="nu"]{--tc:var(--nu)}
 .legend li[data-t="tolk"],.legend li[data-t="stall"],.legend li[data-t="belagg"]{--tc:var(--tolk)} .legend li[data-t="nyans"]{--tc:var(--nyans)}
-.legend li[data-t="begr"]{--tc:var(--begr)} .legend li[data-t="lank"]{--tc:var(--accent)}
+.legend li[data-t="begr"]{--tc:var(--begr)} .legend li[data-t="fel"]{--tc:var(--bad)} .legend li[data-t="lank"]{--tc:var(--accent)}
 .vw{display:inline-block;font-weight:700;border-radius:3px;padding:0 .3em}
 .vw.E{background:var(--e-soft);color:var(--e);box-shadow:inset 0 -2px 0 var(--e)}
 .vw.C{background:var(--c-soft);color:var(--c);box-shadow:inset 0 -2px 0 var(--c)}
@@ -131,6 +132,17 @@ main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:1.25rem 1.25rem 7r
 .blocks .yes .ic{background:var(--lv)}
 .blocks .no .ic{background:transparent;border:2px solid var(--rule);color:var(--muted)}
 .blocks .no{color:var(--muted)}
+
+/* Begreppslista */
+.bglist{list-style:none;margin:.6rem 0 .8rem;padding:0;display:grid;gap:.35rem}
+.bglist li{display:grid;grid-template-columns:5.2rem 1fr;gap:0 .6rem;align-items:baseline;padding:.4rem .55rem;border-radius:4px;background:var(--paper);opacity:0;transform:translateX(-8px);animation:rise .45s ease-out forwards}
+.bglist .st{grid-row:span 2;font-weight:700;font-size:.78rem;border-radius:3px;padding:.05rem .4rem;text-align:center}
+.bglist .ratt .st{background:var(--c);color:var(--sheet)}
+.bglist .fel .st{color:var(--bad);border:2px solid var(--bad)}
+.bglist .saknas .st{color:var(--muted);border:2px dashed var(--rule)}
+.bglist small{color:var(--muted);font-size:.85rem;line-height:1.35}
+.bglist .saknas b{color:var(--muted)}
+.bgsum{font-weight:700;margin:-.3rem 0 .7rem;font-size:.95rem}
 
 /* Slutbilden */
 .final h2{font-family:var(--serif);font-size:2rem;margin:0 0 .3rem}
@@ -241,48 +253,53 @@ main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:1.25rem 1.25rem 7r
 const LP = new URLSearchParams(location.search).get("lp") === "gy25" ? "gy25" : "gy11";
 document.getElementById("backLink").href = `../${LP}/#sv`;
 
-const Q = "Varför industrialiserades Sverige under 1800-talet, och vilka blev konsekvenserna? Använd historiska begrepp i ditt svar.";
+const Q = "Varför industrialiserades Sverige under 1800-talet, och vilka blev konsekvenserna? Använd begreppen skifte, urbanisering, emigration och arbetarrörelse i ditt svar.";
 const TEXT = {
-  E: "Sverige blev ett industriland på 1800-talet. En orsak var att man byggde järnvägar, så att det blev lättare att frakta saker. Sverige hade också mycket skog och järnmalm som andra länder ville köpa. Många människor flyttade från landsbygden till städerna för att jobba på fabrikerna. En konsekvens var att det växte fram fackföreningar. Idag är Sverige ett rikt land, och det beror delvis på industrin.",
-  C: "Sverige industrialiserades sent jämfört med Storbritannien, framför allt från 1870-talet. En viktig orsak var att befolkningen ökade kraftigt samtidigt som skiftena gjorde jordbruket effektivare. Det betydde att många på landsbygden inte behövdes i jordbruket och kunde bli arbetare. En annan orsak var att Storbritannien och andra länder ville köpa svenskt trä och järn, och när stambanorna byggdes från 1850-talet blev det billigare att frakta varorna. Staten bidrog också, till exempel med näringsfriheten 1864 som gjorde det lättare att starta företag. På kort sikt flyttade många till städer och sågverksorter där villkoren ofta var hårda. På lång sikt växte arbetarrörelsen och krävde rösträtt, vilket är en del av förklaringen till att Sverige blev en demokrati. Industrin lade också grunden till den välfärd vi har idag.",
-  A: "Industrialiseringen kan förklaras på olika sätt. Utgår man från strukturer var det den internationella efterfrågan på trä och järn och den snabba befolkningsökningen som gjorde den möjlig. Utgår man från aktörer kan man lyfta fram företagare och uppfinnare som Lars Magnus Ericsson, eller staten som byggde stambanorna. Jag tycker att strukturerna väger tyngst, eftersom sågverk växte fram längs hela Norrlandskusten oavsett vem som ägde dem. Men utan statens järnvägar hade det troligen gått långsammare, så förklaringarna behöver kombineras. Industrialiseringen var inte heller ett framsteg för alla. Över en miljon svenskar emigrerade till Amerika, vilket både var en följd av fattigdom och något som minskade trycket på arbetsmarknaden hemma. Sundsvallsstrejken 1879 visar att arbetare tidigt protesterade mot sänkta löner. Idag beskrivs de stora satsningarna på grön industri i Norrbotten ibland som en ny industrialisering. Likheten är att naturresurser och statliga beslut återigen styr var industrin hamnar. Skillnaden är att miljön nu är en orsak till förändringen och inte bara en konsekvens. Det talar för att framtidens industri kommer att bedömas efter fler mått än tillväxt – men det är ännu för tidigt att veta om satsningarna håller."
+  E: "Sverige blev ett industriland på 1800-talet. En orsak var att man byggde järnvägar, så att det blev lättare att frakta saker. Sverige hade också mycket skog och järnmalm som andra länder ville köpa. Många människor emigrerade från landsbygden till städerna för att jobba på fabrikerna. Det kallas urbanisering. En konsekvens var att det växte fram fackföreningar. Idag är Sverige ett rikt land, och det beror delvis på industrin.",
+  C: "Sverige industrialiserades sent jämfört med Storbritannien, framför allt från 1870-talet. En viktig orsak var att befolkningen ökade kraftigt samtidigt som skiftena gjorde jordbruket effektivare. Det betydde att många på landsbygden inte behövdes i jordbruket och kunde bli arbetare. En annan orsak var att Storbritannien och andra länder ville köpa svenskt trä och järn, och när stambanorna byggdes från 1850-talet blev det billigare att frakta varorna. Staten bidrog också, till exempel med näringsfriheten 1864 som gjorde det lättare att starta företag. På kort sikt ledde det till urbanisering: många flyttade till städer och sågverksorter där villkoren ofta var hårda. På lång sikt växte arbetarrörelsen och krävde rösträtt, vilket är en del av förklaringen till att Sverige blev en demokrati. Industrin lade också grunden till den välfärd vi har idag.",
+  A: "Industrialiseringen kan förklaras på olika sätt. Utgår man från strukturer var det den internationella efterfrågan på trä och järn och den snabba befolkningsökningen som gjorde den möjlig. Skiftena hade dessutom gjort jordbruket effektivare, så att färre behövdes på landet. Utgår man från aktörer kan man lyfta fram företagare och uppfinnare som Lars Magnus Ericsson, eller staten som byggde stambanorna. Jag tycker att strukturerna väger tyngst, eftersom sågverk växte fram längs hela Norrlandskusten oavsett vem som ägde dem. Men utan statens järnvägar hade det troligen gått långsammare, så förklaringarna behöver kombineras. Industrialiseringen var inte heller ett framsteg för alla. För de jordlösa fanns två vägar: urbanisering, alltså att flytta till städer och industriorter, eller emigration till Amerika, som över en miljon svenskar valde. Emigrationen var både en följd av fattigdom och något som minskade trycket på arbetsmarknaden hemma. De som blev industriarbetare organiserade sig i arbetarrörelsen. Sundsvallsstrejken 1879 visar att arbetare tidigt protesterade mot sänkta löner, och rörelsen blev med tiden en av krafterna bakom demokratiseringen. Idag beskrivs de stora satsningarna på grön industri i Norrbotten ibland som en ny industrialisering. Likheten är att naturresurser och statliga beslut återigen styr var industrin hamnar. Skillnaden är att miljön nu är en orsak till förändringen och inte bara en konsekvens. Det talar för att framtidens industri kommer att bedömas efter fler mått än tillväxt – men det är ännu för tidigt att veta om satsningarna håller."
 };
 const MARKS = {
-  Q: {q1:"Varför industrialiserades Sverige", q2:"vilka blev konsekvenserna", q3:"Använd historiska begrepp"},
-  E: {e1:"man byggde järnvägar", e2:"Sverige hade också mycket skog och järnmalm som andra länder ville köpa", e3:"Många människor flyttade från landsbygden till städerna", e4:"det växte fram fackföreningar", e5:"Idag är Sverige ett rikt land, och det beror delvis på industrin"},
+  Q: {q1:"Varför industrialiserades Sverige", q2:"vilka blev konsekvenserna", q3:"Använd begreppen skifte, urbanisering, emigration och arbetarrörelse"},
+  E: {e1:"man byggde järnvägar", e2:"Sverige hade också mycket skog och järnmalm som andra länder ville köpa", e3:"emigrerade", e3b:"från landsbygden till städerna för att jobba på fabrikerna", e6:"urbanisering", e4:"det växte fram fackföreningar", e5:"Idag är Sverige ett rikt land, och det beror delvis på industrin"},
   C: {c1:"befolkningen ökade kraftigt", c2:"skiftena", c2b:"gjorde jordbruket effektivare", c13:"Det betydde att", c3:"många på landsbygden inte behövdes i jordbruket och kunde bli arbetare",
       c4:"Storbritannien och andra länder ville köpa svenskt trä och järn", c14:"och när", c5:"stambanorna", c6:"byggdes från 1850-talet blev det billigare att frakta varorna", c7:"näringsfriheten 1864",
-      c8:"På kort sikt", c9:"flyttade många till städer och sågverksorter där villkoren ofta var hårda", c10:"På lång sikt", c11:"växte arbetarrörelsen och krävde rösträtt, vilket är en del av förklaringen till att Sverige blev en demokrati", c12:"Industrin lade också grunden till den välfärd vi har idag"},
-  A: {a1:"Industrialiseringen kan förklaras på olika sätt.", a2:"Utgår man från strukturer", a3:"var det den internationella efterfrågan på trä och järn och den snabba befolkningsökningen som gjorde den möjlig", a4:"Utgår man från aktörer", a5:"kan man lyfta fram företagare och uppfinnare som Lars Magnus Ericsson, eller staten som byggde stambanorna",
+      c8:"På kort sikt", c15:"urbanisering", c9:"många flyttade till städer och sågverksorter där villkoren ofta var hårda", c10:"På lång sikt", c11a:"arbetarrörelsen", c11:"och krävde rösträtt, vilket är en del av förklaringen till att Sverige blev en demokrati", c12:"Industrin lade också grunden till den välfärd vi har idag"},
+  A: {a1:"Industrialiseringen kan förklaras på olika sätt.", a2:"Utgår man från strukturer", a3:"var det den internationella efterfrågan på trä och järn och den snabba befolkningsökningen som gjorde den möjlig", a3s:"Skiftena", a3b:"hade dessutom gjort jordbruket effektivare, så att färre behövdes på landet", a4:"Utgår man från aktörer", a5:"kan man lyfta fram företagare och uppfinnare som Lars Magnus Ericsson, eller staten som byggde stambanorna",
       a6:"Jag tycker att strukturerna väger tyngst", a7:"eftersom sågverk växte fram längs hela Norrlandskusten oavsett vem som ägde dem", a8:"Men utan statens järnvägar hade det troligen gått långsammare, så förklaringarna behöver kombineras.",
-      a9:"Industrialiseringen var inte heller ett framsteg för alla.", a10:"Över en miljon svenskar emigrerade till Amerika", a11:"både var en följd av fattigdom och något som minskade trycket på arbetsmarknaden hemma", a12:"Sundsvallsstrejken 1879 visar att arbetare tidigt protesterade mot sänkta löner",
+      a9:"Industrialiseringen var inte heller ett framsteg för alla.", a10:"För de jordlösa fanns två vägar:", a10a:"urbanisering", a10c:"alltså att flytta till städer och industriorter", a10b:"emigration", a10d:"till Amerika, som över en miljon svenskar valde", a11:"Emigrationen var både en följd av fattigdom och något som minskade trycket på arbetsmarknaden hemma",
+      a12b:"arbetarrörelsen", a12:"Sundsvallsstrejken 1879 visar att arbetare tidigt protesterade mot sänkta löner", a12c:"rörelsen blev med tiden en av krafterna bakom demokratiseringen",
       a13:"Idag beskrivs de stora satsningarna på grön industri i Norrbotten ibland som en ny industrialisering.", a14:"Likheten är", a15:"Skillnaden är", a16:"Det talar för att framtidens industri kommer att bedömas efter fler mått än tillväxt", a17:"men det är ännu för tidigt att veta om satsningarna håller"}
 };
-const LABEL = {orsak:"Orsak", foljd:"Följd", nu:"Då–nu", begr:"Begrepp", lank:"Sambandsord", tolk:"Tolkning", stall:"Ställningstagande", belagg:"Belägg", nyans:"Nyans"};
+const LABEL = {orsak:"Orsak", foljd:"Följd", nu:"Då–nu", begr:"Begrepp", fel:"Fel begrepp", lank:"Sambandsord", tolk:"Tolkning", stall:"Ställningstagande", belagg:"Belägg", nyans:"Nyans"};
 
 /* Värdeord per läroplan */
 const VW = {
-  gy11: {E:["översiktligt","enkla slutsatser"], C:["utförligt","välgrundade slutsatser"], A:["utförligt och nyanserat","jämför tolkningar, förordar en","nyanserade omdömen"]},
+  gy11: {E:["översiktligt","några begrepp, med viss säkerhet"], C:["utförligt","begrepp med viss säkerhet"], A:["utförligt och nyanserat","begrepp med säkerhet","nyanserade omdömen"]},
   gy25: {E:["översiktligt","enkla resonemang"], C:["utförligt","utvecklade resonemang"], A:["utförligt och nyanserat","utvecklade och nyanserade resonemang"]}
 }[LP];
 const vw = l => VW[l].map(w => `<span class="vw ${l}">${w}</span>`).join(" ");
 
-/* Scener. on: {markId: typ}. say: det som läses upp (annars rubrik + text). */
+/* Scener. on: {markId: typ}. bg: begreppen som frågan ber om [ord, rätt|fel|saknas, kommentar]. say: det som läses upp. */
 const SCENES = [
   {lvl:"X", paper:"Q", on:{q1:"orsak", q2:"foljd", q3:"begr"}, kick:"Frågan",
    h:"Frågan har tre delar",
-   b:"Den vill veta <b>varför</b> det hände (orsaker), <b>vad det ledde till</b> (följder) och att du använder <b>historiska begrepp</b>. Alla tre svaren du ska få se svarar på samma fråga. Titta på hur de gör det."},
+   b:"Den vill veta <b>varför</b> det hände (orsaker), <b>vad det ledde till</b> (följder) och att du använder <b>fyra bestämda begrepp</b>. Alla tre svaren du ska få se svarar på samma fråga. Titta på hur de gör det, och räkna begreppen."},
 
   {lvl:"E", paper:"E", on:{}, kick:"Svar 1 av 3", h:"Ett svar på E-nivå",
-   b:"Läs svaret först. Det är kort, och allt som står är rätt. Sedan tittar vi på vad det innehåller."},
+   b:"Läs svaret först. Det är kort, och det mesta stämmer. Sedan tittar vi på vad det innehåller."},
   {lvl:"E", paper:"E", on:{e1:"orsak", e2:"orsak"}, kick:"E · orsaker", h:"Två orsaker nämns",
    b:"Järnvägarna och naturresurserna. Men svaret förklarar inte <b>hur</b> de ledde till att industrin växte. Det blir en lista, inte en förklaring."},
-  {lvl:"E", paper:"E", on:{e3:"foljd", e4:"foljd", e5:"nu"}, kick:"E · följder och i dag", h:"Följder och en koppling till i dag",
+  {lvl:"E", paper:"E", on:{e3b:"foljd", e4:"foljd", e5:"nu"}, kick:"E · följder och i dag", h:"Följder och en koppling till i dag",
    b:"Flytten till städerna, fackföreningarna och att Sverige är rikt i dag. Varje sak får en mening. Det stämmer, men det står inte varför det hänger ihop."},
-  {lvl:"E", paper:"E", on:{e1:"orsak", e2:"orsak", e3:"foljd", e4:"foljd", e5:"nu"}, kick:"Därför blir det E", h:"Rätt, men kort",
-   blocks:[[1,"Orsaker nämns"],[1,"Följder nämns"],[1,"En koppling till i dag"],[0,"Förklarar hur sakerna hänger ihop"],[0,"Använder historiska begrepp"],[0,"Olika sätt att se på saken"]],
+  {lvl:"E", paper:"E", on:{e6:"begr", e3:"fel"}, kick:"E · begreppen", h:"Ett rätt, ett fel, två saknas",
+   bg:[["skifte","saknas","Finns inte med."],["urbanisering","ratt","Rätt, men bara som en etikett."],["emigration","fel","Betyder att flytta till ett annat land, inte till staden."],["arbetarrörelse","saknas","Fackföreningar nämns, men inte begreppet."]],
+   b:"Frågan ber om fyra begrepp. Svaret använder <b>ett</b> rätt och <b>ett fel</b>: flytten till städerna är urbanisering, inte emigration. Ett fel begrepp visar att eleven är osäker.",
+   say:"Ett rätt, ett fel, två saknas. Frågan ber om fyra begrepp. Urbanisering används rätt, men bara som en etikett. Emigration används fel: det betyder att flytta till ett annat land, inte till staden. Skifte och arbetarrörelse saknas."},
+  {lvl:"E", paper:"E", on:{e1:"orsak", e2:"orsak", e3b:"foljd", e4:"foljd", e5:"nu", e6:"begr", e3:"fel"}, kick:"Därför blir det E", h:"Rätt i stora drag, men kort",
+   blocks:[[1,"Orsaker nämns"],[1,"Följder nämns"],[1,"En koppling till i dag"],[0,"Förklarar hur sakerna hänger ihop"],[0,"Begreppen: bara 1 av 4 rätt, 1 fel"],[0,"Olika sätt att se på saken"]],
    b:() => `I kriterierna heter det ${vw("E")}.`,
-   say:"Därför blir det E. Rätt, men kort. Orsaker, följder och en koppling till i dag finns med. Men svaret förklarar inte hur sakerna hänger ihop, använder nästan inga begrepp och visar inte olika sätt att se på saken. I kriterierna heter det översiktligt."},
+   say:"Därför blir det E. Rätt i stora drag, men kort. Orsaker, följder och en koppling till i dag finns med. Men svaret förklarar inte hur sakerna hänger ihop, bara ett av fyra begrepp används rätt och ett används fel. Svaret visar inte heller olika sätt att se på saken. I kriterierna heter det översiktligt."},
 
   {lvl:"C", paper:"C", on:{}, kick:"Svar 2 av 3", h:"Ett svar på C-nivå",
    b:"Svaret är längre, men det är inte längden som gör det till ett C. Titta på vad som händer mellan meningarna."},
@@ -290,34 +307,42 @@ const SCENES = [
    chain:[["Befolkningen ökar"],"+",["Skiftena gör jordbruket effektivare"],"→",["Färre behövs på landet",1],"→",["De blir industriarbetare",1]],
    b:"Orden <b>”Det betydde att”</b> knyter ihop orsak och följd. Nu förstår läsaren <b>hur</b> det gick till, inte bara <b>att</b> det hände.",
    say:"Orsakerna bildar en kedja. Befolkningen ökar, och skiftena gör jordbruket effektivare. Då behövs färre på landet, och de blir industriarbetare. Orden ”det betydde att” knyter ihop orsak och följd. Nu förstår läsaren hur det gick till, inte bara att det hände."},
-  {lvl:"C", paper:"C", on:{c2:"begr", c4:"orsak", c14:"lank", c5:"begr", c6:"orsak", c7:"begr"}, kick:"C · fler orsaker och begrepp", h:"Begreppen gör jobbet",
-   b:"Fler orsaker: andra länders efterfrågan, järnvägarna och staten. Begrepp som <b>skifte</b>, <b>stambana</b> och <b>näringsfrihet</b> används för att förklara, inte bara för att nämnas."},
-  {lvl:"C", paper:"C", on:{c8:"begr", c9:"foljd", c10:"begr", c11:"foljd", c12:"nu"}, kick:"C · följder", h:"Kort sikt och lång sikt",
+  {lvl:"C", paper:"C", on:{c4:"orsak", c14:"lank", c6:"orsak", c5:"begr", c7:"begr"}, kick:"C · fler orsaker", h:"Fler orsaker, fler begrepp",
+   b:"Andra länders efterfrågan, järnvägarna och staten. Svaret använder också egna begrepp som <b>stambana</b> och <b>näringsfrihet</b> för att förklara."},
+  {lvl:"C", paper:"C", on:{c8:"lank", c15:"begr", c9:"foljd", c10:"lank", c11a:"begr", c11:"foljd", c12:"nu"}, kick:"C · följder", h:"Kort sikt och lång sikt",
    b:"Svaret delar upp följderna i tid. Slutsatsen om demokratin bygger på det som står före, och svaret säger försiktigt <b>”en del av förklaringen”</b>. En slutsats med stöd kallas välgrundad."},
-  {lvl:"C", paper:"C", on:{c1:"orsak", c2:"orsak", c2b:"orsak", c3:"foljd", c4:"orsak", c6:"orsak", c9:"foljd", c11:"foljd", c12:"nu", c13:"lank", c14:"lank", c5:"begr", c7:"begr", c8:"begr", c10:"begr"}, kick:"Därför blir det C", h:"Förklarar hur och varför",
-   blocks:[[1,"Flera orsaker som kopplas ihop"],[1,"Följder på kort och lång sikt"],[1,"Historiska begrepp som används på riktigt"],[1,"En slutsats med stöd"],[0,"Olika sätt att förklara som vägs mot varandra"]],
+  {lvl:"C", paper:"C", on:{c2:"begr", c15:"begr", c11a:"begr"}, kick:"C · begreppen", h:"Tre av fyra, och de förklarar något",
+   bg:[["skifte","ratt","Förklarar varför färre behövdes på landet."],["urbanisering","ratt","Svaret visar vad det innebar."],["emigration","saknas","Hade passat bland följderna."],["arbetarrörelse","ratt","Kopplas till kraven på rösträtt."]],
+   b:"Begreppen används rätt och <b>gör något</b> i texten: de förklarar en orsak eller en följd. Ett begrepp saknas, och det hindrar svaret från att nå hela vägen.",
+   say:"Tre av fyra, och de förklarar något. Skifte, urbanisering och arbetarrörelse används rätt, och varje begrepp förklarar en orsak eller en följd. Emigration saknas, och det hindrar svaret från att nå hela vägen."},
+  {lvl:"C", paper:"C", on:{c1:"orsak", c2:"begr", c2b:"orsak", c3:"foljd", c4:"orsak", c6:"orsak", c9:"foljd", c11:"foljd", c12:"nu", c13:"lank", c14:"lank", c15:"begr", c11a:"begr"}, kick:"Därför blir det C", h:"Förklarar hur och varför",
+   blocks:[[1,"Flera orsaker som kopplas ihop"],[1,"Följder på kort och lång sikt"],[1,"Begreppen: 3 av 4 rätt, och de förklarar"],[1,"En slutsats med stöd"],[0,"Olika sätt att förklara som vägs mot varandra"]],
    b:() => `I kriterierna heter det ${vw("C")}.`,
-   say:"Därför blir det C. Svaret förklarar hur och varför. Flera orsaker kopplas ihop, följderna delas upp i kort och lång sikt, begreppen används på riktigt och slutsatsen har stöd. Det som saknas är olika sätt att förklara som vägs mot varandra. I kriterierna heter det utförligt."},
+   say:"Därför blir det C. Svaret förklarar hur och varför. Flera orsaker kopplas ihop, följderna delas upp i kort och lång sikt, tre av fyra begrepp används rätt och slutsatsen har stöd. Det som saknas är olika sätt att förklara som vägs mot varandra. I kriterierna heter det utförligt."},
 
   {lvl:"A", paper:"A", on:{a1:"tolk"}, kick:"Svar 3 av 3", h:"Ett svar på A-nivå",
    b:"Redan första meningen visar något nytt: det finns <b>olika sätt</b> att förklara industrialiseringen."},
-  {lvl:"A", paper:"A", on:{a2:"tolk", a3:"orsak", a4:"tolk", a5:"orsak"}, kick:"A · två tolkningar", h:"Struktur eller aktör?",
-   chain:[["Strukturer: stora krafter som efterfrågan och befolkning"],"eller",["Aktörer: människor och staten som gör val"]],
+  {lvl:"A", paper:"A", on:{a2:"tolk", a3:"orsak", a3s:"orsak", a3b:"orsak", a4:"tolk", a5:"orsak"}, kick:"A · två tolkningar", h:"Struktur eller aktör?",
+   chain:[["Strukturer: stora krafter som efterfrågan, befolkning och skiften"],"eller",["Aktörer: människor och staten som gör val"]],
    b:"Samma orsaker som i C-svaret finns med, men nu sorterade i två <b>tolkningar</b>.",
-   say:"Struktur eller aktör? Strukturer är stora krafter, som efterfrågan och befolkning. Aktörer är människor och staten som gör val. Samma orsaker som i C-svaret finns med, men nu sorterade i två tolkningar."},
+   say:"Struktur eller aktör? Strukturer är stora krafter, som efterfrågan, befolkning och skiften. Aktörer är människor och staten som gör val. Samma orsaker som i C-svaret finns med, men nu sorterade i två tolkningar."},
   {lvl:"A", paper:"A", on:{a6:"stall", a7:"belagg", a8:"nyans"}, kick:"A · ta ställning", h:"Väljer, motiverar – och ser svagheten",
    b:"Svaret väljer en tolkning, ger ett <b>belägg</b> (sågverken växte fram oavsett ägare) och visar sedan med <b>”Men …”</b> att valet inte är hela sanningen."},
-  {lvl:"A", paper:"A", on:{a9:"nyans", a10:"foljd", a11:"nyans", a12:"foljd"}, kick:"A · olika för olika", h:"Inte ett framsteg för alla",
+  {lvl:"A", paper:"A", on:{a9:"nyans", a10:"nyans", a10c:"foljd", a10d:"foljd", a11:"nyans", a12:"foljd", a12c:"foljd"}, kick:"A · olika för olika", h:"Inte ett framsteg för alla",
    b:"Följderna blev olika för olika grupper. Emigrationen är både en <b>följd</b> av fattigdomen och något som <b>påverkade</b> arbetsmarknaden. Ett samband med flera led kallas komplext."},
+  {lvl:"A", paper:"A", on:{a3s:"begr", a10a:"begr", a10b:"begr", a12b:"begr"}, kick:"A · begreppen", h:"Alla fyra, rätt och sammanvävda",
+   bg:[["skifte","ratt","En del av strukturförklaringen."],["urbanisering","ratt","Förklaras och ställs mot emigrationen."],["emigration","ratt","Både följd och orsak."],["arbetarrörelse","ratt","Kopplas till strejker och demokratisering."]],
+   b:"Alla begrepp som frågan ber om finns med och används rätt. De står inte bara där: <b>urbanisering</b> och <b>emigration</b> ställs mot varandra som två vägar, och <b>arbetarrörelsen</b> kopplas till demokratin.",
+   say:"Alla fyra, rätt och sammanvävda. Skifte, urbanisering, emigration och arbetarrörelse används rätt. Urbanisering och emigration ställs mot varandra som två vägar, och arbetarrörelsen kopplas till demokratin."},
   {lvl:"A", paper:"A", on:{a13:"nu", a14:"nyans", a15:"nyans", a16:"nu", a17:"nyans"}, kick:"A · då, nu och framåt", h:"Likhet, skillnad och en försiktig slutsats",
    b:"Svaret jämför då och nu åt båda hållen och drar en slutsats om framtiden. Men det säger också vad vi <b>inte</b> vet än. Att väga för och emot är det som gör svaret nyanserat."},
-  {lvl:"A", paper:"A", on:{a1:"tolk", a2:"tolk", a4:"tolk", a6:"stall", a7:"belagg", a8:"nyans", a9:"nyans", a11:"nyans", a14:"nyans", a15:"nyans", a17:"nyans", a13:"nu", a16:"nu"}, kick:"Därför blir det A", h:"Det beror på …",
-   blocks:[[1,"Olika tolkningar som jämförs"],[1,"Tar ställning och motiverar med belägg"],[1,"Ser svagheter i sitt eget val"],[1,"Visar att följderna blev olika för olika grupper"],[1,"Jämför då och nu åt båda hållen"]],
+  {lvl:"A", paper:"A", on:{a1:"tolk", a2:"tolk", a4:"tolk", a6:"stall", a7:"belagg", a8:"nyans", a9:"nyans", a11:"nyans", a3s:"begr", a10a:"begr", a10b:"begr", a12b:"begr", a14:"nyans", a15:"nyans", a17:"nyans", a13:"nu", a16:"nu"}, kick:"Därför blir det A", h:"Det beror på …",
+   blocks:[[1,"Olika tolkningar som jämförs"],[1,"Tar ställning och motiverar med belägg"],[1,"Ser svagheter i sitt eget val"],[1,"Begreppen: alla 4 rätt och sammanvävda"],[1,"Visar att följderna blev olika för olika grupper"],[1,"Jämför då och nu åt båda hållen"]],
    b:() => `I kriterierna heter det ${vw("A")}.`,
-   say:"Därför blir det A. Det beror på. Svaret jämför olika tolkningar, tar ställning och motiverar, ser svagheter i sitt eget val, visar att följderna blev olika för olika grupper och jämför då och nu åt båda hållen. I kriterierna heter det utförligt och nyanserat."},
+   say:"Därför blir det A. Det beror på. Svaret jämför olika tolkningar, tar ställning och motiverar, ser svagheter i sitt eget val, använder alla fyra begreppen rätt, visar att följderna blev olika för olika grupper och jämför då och nu åt båda hållen. I kriterierna heter det utförligt och nyanserat."},
 
   {lvl:"X", final:true, kick:"Sammanfattning", h:"Så växer ett svar från E till A",
-   say:"Sammanfattning. Så växer ett svar från E till A. E svarar på vad: orsaker och följder nämns. C svarar på hur och varför: orsakerna kopplas ihop i en kedja och begreppen används. A säger: det beror på. Olika tolkningar vägs mot varandra och svaret ser flera sidor. Tänk på att ett längre svar inte automatiskt är bättre. Det som räknas är vad meningarna gör."}
+   say:"Sammanfattning. Så växer ett svar från E till A. E svarar på vad: orsaker och följder nämns, och bara ett av begreppen används rätt. C svarar på hur och varför: orsakerna kopplas ihop och tre av fyra begrepp används rätt. A säger: det beror på. Olika tolkningar vägs mot varandra och alla begrepp används rätt. Tänk på att ett längre svar inte automatiskt är bättre. Det som räknas är vad meningarna gör."}
 ];
 
 /* ============ Motor ============ */
@@ -349,7 +374,7 @@ function renderIntro(){
   $("#bar").hidden = true;
   view.innerHTML = `<div class="intro fade">
     <h2>Vad gör ett svar till <span class="g E">E</span>, <span class="g C">C</span> eller <span class="g A">A</span>?</h2>
-    <p>Samma fråga, tre svar. Genomgången visar steg för steg vad i svaren som gör skillnaden. Den tar ungefär fyra minuter, och du kan pausa och bläddra när du vill.</p>
+    <p>Samma fråga, tre svar. Genomgången visar steg för steg vad i svaren som gör skillnaden. Den tar ungefär fem minuter, och du kan pausa och bläddra när du vill.</p>
     <button class="bigplay" id="startPlay">▶ Starta genomgången</button>
     <button class="alt" id="startSteps">Bläddra själv i stället</button>
     <button class="alt" id="startFinal">Hoppa till sammanfattningen</button>
@@ -420,6 +445,8 @@ function renderNote(s){
   if (s.chain) extra = `<div class="chain">${s.chain.map((c, k) => typeof c === "string"
       ? `<span class="arr" style="animation-delay:${.2 + k * .35}s">${c}</span>`
       : `<span class="box ${c[1] ? "f" : ""}" style="animation-delay:${.2 + k * .35}s">${c[0]}</span>`).join("")}</div>`;
+  if (s.bg) extra = `<ul class="bglist">${s.bg.map((g, k) => `<li class="${g[1]}" style="animation-delay:${.2 + k * .45}s"><span class="st">${{ratt: "✓ Rätt", fel: "✗ Fel", saknas: "– Saknas"}[g[1]]}</span><b>${g[0]}</b><small>${g[2]}</small></li>`).join("")}</ul>
+    <p class="bgsum">${s.bg.filter(g => g[1] === "ratt").length} av ${s.bg.length} begrepp rätt</p>`;
   if (s.blocks) extra = `<ul class="blocks">${s.blocks.map((b, k) => `<li class="${b[0] ? "yes" : "no"}" style="animation-delay:${.2 + k * .45}s"><span class="ic">${b[0] ? "✓" : "–"}</span>${b[1]}</li>`).join("")}</ul>`;
   const note = $("#note");
   note.className = `note ${s.lvl} fade`;
@@ -432,7 +459,7 @@ function renderFinal(s){
   const rows = [
     ["Orsaker", "nämns, två stycken", "förklaras och kopplas ihop i en kedja", "vägs mot varandra: struktur eller aktör?"],
     ["Följder", "nämns kort", "delas upp i kort och lång sikt", "blev olika för olika grupper"],
-    ["Begrepp", "nästan inga", "används för att förklara", "används säkert, också för att jämföra förklaringar"],
+    ["Begreppen frågan ber om", "1 av 4 rätt, 1 fel, 2 saknas", "3 av 4 rätt, och de förklarar något", "alla 4 rätt och sammanvävda"],
     ["Olika tolkningar", null, null, "jämförs, en väljs och motiveras, svagheten syns"],
     ["Då och nu", "en mening", "en slutsats med stöd", "likhet och skillnad, försiktig slutsats om framtiden"]
   ];
@@ -452,6 +479,7 @@ function renderFinal(s){
     <div class="takeaway">
       <div><b>Längd är inte allt</b>Ett långt svar som bara räknar upp fakta stannar på E. Det som räknas är vad meningarna gör.</div>
       <div><b>Leta efter sambandsorden</b>”Det betydde att”, ”därför”, ”på lång sikt”: de visar att du förklarar och inte bara räknar upp.</div>
+      <div><b>Bocka av begreppen</b>Läs frågan och skriv upp begreppen den ber om. Använd alla, och visa vad de betyder i sammanhanget. Ett begrepp som används fel drar ned.</div>
       <div><b>A börjar med ”det finns olika sätt”</b>Visa två förklaringar, välj en, motivera och säg vad som talar emot.</div>
     </div>
     <a class="cta" href="../${LP}/#sv">Testa själv: gissa nivån på svaren →</a>
